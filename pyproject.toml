@@ -23,3 +23,6 @@ include = ["taskfactory*"]
 
 [tool.setuptools.package-data]
 taskfactory = ["templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
