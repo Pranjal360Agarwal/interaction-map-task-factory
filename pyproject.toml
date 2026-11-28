@@ -1,0 +1,25 @@
+[project]
+name = "interaction-map-task-factory"
+version = "0.1.0"
+description = "Automated factory that turns a real repository commit into validated Harbor feature-development task packages."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["anthropic>=1.0"]
+harbor = ["harbor==0.25.*"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+taskfactory = "taskfactory.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["taskfactory*"]
+
+[tool.setuptools.package-data]
+taskfactory = ["templates/*"]
