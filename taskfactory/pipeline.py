@@ -38,23 +38,32 @@ class Rejected(Exception):
 
 def gate(spec: FeatureSpec, ctx: dict) -> tuple[Path, dict]:
     target, clone, sha, ws = ctx["target"], ctx["clone"], ctx["sha"], ctx["ws"]
+    print(f"\n-> {spec.id}  (surface: {spec.surface})", flush=True)
     if problems := spec.validate_shape():
         raise Rejected("shape", "; ".join(problems))
+    print("   shape      ok", flush=True)
 
     nov = novelty.check(spec, clone, sha, target.source_dirs, target.test_dir, target.language)
     if not nov.ok:
         raise Rejected("novelty", f"already present upstream: {json.dumps(nov.hits)[:800]}")
+    print(f"   novelty    ok  {spec.new_symbols} absent at {', '.join(r[:8] for r in nov.checked_refs)}", flush=True)
 
     try:
         derived = packager.derive_test_lists(spec, ws, target)
     except packager.SpecRejected as e:
         raise Rejected("derive", str(e))
 
+    print(f"   derive     fail_to_pass={len(derived.fail_to_pass)} pass_to_pass={len(derived.pass_to_pass)}", flush=True)
     task = packager.write_task(spec, derived, target, sha, ctx["ref"], ctx["out"])
+    print(f"   package    {task}", flush=True)
     report = validate.validate(task, ctx["work_dir"], ctx["evidence"], ctx["harbor"], ctx["mutants"])
     if not report["ok"]:
         raise Rejected("validate", json.dumps({k: v.get("reward") for k, v in report["matrix"].items()}))
+    m = report["matrix"]
+    print(f"   validate   nop={m['nop'].get('reward')} oracle={m['oracle'].get('reward')} ({report['mode']})", flush=True)
     mut = report.get("mutation")
+    if mut:
+        print(f"   mutation   {mut['killed']}/{mut['valid']} killed", flush=True)
     if mut and mut["score"] is not None and mut["score"] < ctx["min_mutation"]:
         survivors = [f"{m['file']}:{m['line']} {m['operator']}: `{m['original']}` -> `{m['mutated'].strip()}`"
                      for m in mut["mutants"] if m["status"] == "survived"]
