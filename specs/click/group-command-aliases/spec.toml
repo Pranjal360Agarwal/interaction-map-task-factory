@@ -1,0 +1,8 @@
+id = "group-command-aliases"
+title = "Sub-command aliases for click.Group"
+surface = "command-dispatch"
+summary = "Let commands declare alternative names that their parent group resolves, displays and validates."
+difficulty = "medium"
+origin = "seed"
+new_symbols = ["aliases"]
+tags = ["groups", "dispatch", "help"]

@@ -1,0 +1,8 @@
+id = "option-conflicts-with"
+title = "Mutually exclusive options via Option(conflicts_with=...)"
+surface = "param-constraints"
+summary = "Reject invocations where two parameters declared as conflicting are both given explicitly."
+difficulty = "medium"
+origin = "seed"
+new_symbols = ["conflicts_with", "_check_option_conflicts"]
+tags = ["validation", "usage-error"]

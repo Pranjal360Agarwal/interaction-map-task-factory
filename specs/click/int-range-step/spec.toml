@@ -1,0 +1,8 @@
+id = "int-range-step"
+title = "Step constraint for click.IntRange"
+surface = "type-conversion"
+summary = "Accept only values aligned to a step from the range's lower bound, with clamp-aware snapping."
+difficulty = "medium"
+origin = "seed"
+new_symbols = ["step", "_step_anchor", "_is_aligned"]
+tags = ["types", "validation", "ranges"]

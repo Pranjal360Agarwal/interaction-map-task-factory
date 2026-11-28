@@ -1,0 +1,8 @@
+id = "envvar-file-secrets"
+title = "Read option values from <ENVVAR>_FILE (Docker secrets convention)"
+surface = "value-sources"
+summary = "Opt-in Option(envvar_file=True) resolves NAME_FILE to the contents of a file, per candidate variable."
+difficulty = "medium"
+origin = "seed"
+new_symbols = ["envvar_file", "_resolve_envvar_or_file"]
+tags = ["environment", "secrets", "value-source"]

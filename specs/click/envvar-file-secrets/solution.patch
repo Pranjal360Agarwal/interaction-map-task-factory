@@ -1,0 +1,103 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8480788 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2999,6 +2999,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        envvar_file: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3054,9 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        #: Also look up ``<NAME>_FILE`` for each environment variable name and
++        #: read the value from the file it points to.
++        self.envvar_file = envvar_file
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3439,6 +3443,13 @@ class Option(Parameter):
+                 else:
+                     extra["envvars"] = tuple(str(d) for d in envvar)
+ 
++                if self.envvar_file:
++                    extra["envvars"] = tuple(
++                        name
++                        for var in extra["envvars"]
++                        for name in (var, f"{var}_FILE")
++                    )
++
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to
+         # help formatting in general.
+@@ -3562,6 +3573,9 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
++        if self.envvar_file:
++            return self._resolve_envvar_or_file(ctx)
++
+         rv = super().resolve_envvar_value(ctx)
+ 
+         if rv is not None:
+@@ -3576,6 +3590,56 @@ class Option(Parameter):
+ 
+         return None
+ 
++    def _resolve_envvar_or_file(self, ctx: Context) -> str | None:
++        """Look up each candidate environment variable name in order. For
++        each name, its own value wins, then the contents of the file named by
++        ``<NAME>_FILE``.
++        """
++        if not self.envvar:
++            names: list[str] = []
++        elif isinstance(self.envvar, str):
++            names = [self.envvar]
++        else:
++            names = list(self.envvar)
++
++        if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
++            names.append(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++        for name in names:
++            rv = os.environ.get(name)
++
++            if rv:
++                return rv
++
++            file_var = f"{name}_FILE"
++            path = os.environ.get(file_var)
++
++            if not path:
++                continue
++
++            try:
++                with open(path, encoding="utf-8") as f:
++                    content = f.read()
++            except OSError as e:
++                raise BadParameter(
++                    _(
++                        "Could not read file {path!r} from environment"
++                        " variable {var}: {error}"
++                    ).format(path=path, var=file_var, error=e.strerror or e),
++                    ctx=ctx,
++                    param=self,
++                ) from e
++
++            if content.endswith("\r\n"):
++                content = content[:-2]
++            elif content.endswith("\n"):
++                content = content[:-1]
++
++            if content:
++                return content
++
++        return None
++
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+         string the same way as :func:`Parameter.value_from_envvar` does.

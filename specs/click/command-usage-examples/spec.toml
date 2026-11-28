@@ -1,0 +1,8 @@
+id = "command-usage-examples"
+title = "Examples section in command help pages"
+surface = "help-rendering"
+summary = "Render declared usage examples, with {prog} substitution, as an Examples section of --help."
+difficulty = "easy"
+origin = "seed"
+new_symbols = ["examples", "format_examples"]
+tags = ["help", "formatting"]

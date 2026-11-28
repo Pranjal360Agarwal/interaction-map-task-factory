@@ -1,0 +1,76 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b17680a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,9 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            self._check_option_conflicts(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1397,6 +1400,37 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_option_conflicts(self, ctx: Context) -> None:
++        """Fail if two parameters declared as conflicting were both given
++        explicitly, on the command line or through an environment variable.
++        """
++        explicit = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        params = self.get_params(ctx)
++        by_name = {param.name: param for param in params if param.name}
++
++        def given(param: Parameter) -> bool:
++            return ctx.get_parameter_source(param.name) in explicit  # type: ignore[arg-type]
++
++        for param in params:
++            names = getattr(param, "conflicts_with", ())
++
++            if not names or not given(param):
++                continue
++
++            for name in names:
++                other = by_name.get(name)
++
++                if other is None or other is param or not given(other):
++                    continue
++
++                raise UsageError(
++                    _("Option {name} cannot be used together with {other}.").format(
++                        name=param.get_error_hint(ctx),
++                        other=other.get_error_hint(ctx),
++                    ),
++                    ctx=ctx,
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2999,6 +3033,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3089,15 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if conflicts_with is None:
++            conflicts_with = ()
++        elif isinstance(conflicts_with, str):
++            conflicts_with = (conflicts_with,)
++
++        #: Names of other parameters that cannot be given together with
++        #: this option.
++        self.conflicts_with: tuple[str, ...] = tuple(conflicts_with)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
