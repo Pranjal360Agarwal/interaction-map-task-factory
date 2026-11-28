@@ -41,7 +41,7 @@ def gate(spec: FeatureSpec, ctx: dict) -> tuple[Path, dict]:
     if problems := spec.validate_shape():
         raise Rejected("shape", "; ".join(problems))
 
-    nov = novelty.check(spec, clone, sha, target.source_dirs, target.test_dir)
+    nov = novelty.check(spec, clone, sha, target.source_dirs, target.test_dir, target.language)
     if not nov.ok:
         raise Rejected("novelty", f"already present upstream: {json.dumps(nov.hits)[:800]}")
 

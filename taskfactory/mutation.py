@@ -9,6 +9,7 @@ operator to one added line on top of the oracle, must still compile, and is
 
 from __future__ import annotations
 
+import ast
 import py_compile
 import re
 from dataclasses import asdict, dataclass
@@ -71,10 +72,28 @@ def added_lines(patch: str) -> list[tuple[str, int, str]]:
     return out
 
 
-def generate(patch: str, limit: int) -> list[Mutant]:
+def string_only_lines(source: str) -> set[int]:
+    """Lines that consist only of string-literal text (docstrings, message
+    continuations). Mutating them cannot change behaviour checked by code."""
+    lines: set[int] = set()
+    text_lines = source.splitlines()
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.end_lineno:
+            lines.update(range(node.lineno + 1, node.end_lineno))  # interior lines
+            for ln in (node.lineno, node.end_lineno):
+                stripped = text_lines[ln - 1].strip().rstrip(",")
+                try:
+                    if isinstance(ast.parse(stripped, mode="eval").body, ast.Constant):
+                        lines.add(ln)
+                except SyntaxError:
+                    pass
+    return lines
+
+
+def generate(patch: str, limit: int, skip: dict[str, set[int]] | None = None) -> list[Mutant]:
     candidates: list[Mutant] = []
     for path, line, text in added_lines(patch):
-        if not path.endswith(".py"):
+        if not path.endswith(".py") or line in (skip or {}).get(path, set()):
             continue
         for name, pattern, repl in OPERATORS:
             if name == "in->not-in" and re.search(r"\bfor\b", text):
@@ -92,7 +111,11 @@ def generate(patch: str, limit: int) -> list[Mutant]:
 def run(task_dir: Path, ws: repo.Workspace, limit: int = 15) -> dict:
     patch = (task_dir / "solution" / "solution.patch").read_text()
     test_name = next((task_dir / "tests" / "feature").glob("*.py"))
-    mutants = generate(patch, limit)
+    ws.reset()
+    ws.apply_patch(patch)
+    skip = {path: string_only_lines((ws.root / path).read_text())
+            for path in {p for p, _, _ in added_lines(patch) if p.endswith(".py")}}
+    mutants = generate(patch, limit, skip)
 
     for m in mutants:
         ws.reset()
