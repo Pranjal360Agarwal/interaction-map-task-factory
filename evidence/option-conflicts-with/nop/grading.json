@@ -1,0 +1,30 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 16,
+    "passed": 0,
+    "failed": [
+      "tests/test_option_conflicts_with.py::test_both_options_conflict",
+      "tests/test_option_conflicts_with.py::test_callback_not_invoked_on_conflict",
+      "tests/test_option_conflicts_with.py::test_conflict_declared_on_later_option_is_found",
+      "tests/test_option_conflicts_with.py::test_conflict_in_subcommand",
+      "tests/test_option_conflicts_with.py::test_conflict_is_symmetric_regardless_of_order",
+      "tests/test_option_conflicts_with.py::test_conflicts_with_accepts_a_single_string",
+      "tests/test_option_conflicts_with.py::test_conflicts_with_argument",
+      "tests/test_option_conflicts_with.py::test_default_attribute_is_empty_tuple",
+      "tests/test_option_conflicts_with.py::test_default_map_never_conflicts",
+      "tests/test_option_conflicts_with.py::test_defaults_never_conflict",
+      "tests/test_option_conflicts_with.py::test_environment_value_counts_as_given",
+      "tests/test_option_conflicts_with.py::test_error_hint_lists_all_option_strings",
+      "tests/test_option_conflicts_with.py::test_negative_flag_counts_as_given",
+      "tests/test_option_conflicts_with.py::test_single_option_is_accepted",
+      "tests/test_option_conflicts_with.py::test_unknown_name_does_not_hide_later_conflict",
+      "tests/test_option_conflicts_with.py::test_unknown_names_are_ignored"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2433,
+    "failed": []
+  },
+  "pytest_exit": 1
+}

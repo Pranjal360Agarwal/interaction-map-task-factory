@@ -1,0 +1,167 @@
+{
+  "task": "group-command-aliases",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "mode": "local",
+  "matrix": {
+    "nop": {
+      "reward": 0.0,
+      "fail_to_pass": {
+        "total": 22,
+        "passed": 0,
+        "failed": [
+          "tests/test_group_command_aliases.py::test_alias_colliding_with_command_name_raises",
+          "tests/test_group_command_aliases.py::test_alias_colliding_with_other_alias_raises",
+          "tests/test_group_command_aliases.py::test_alias_invokes_command[l]",
+          "tests/test_group_command_aliases.py::test_alias_invokes_command[ls]",
+          "tests/test_group_command_aliases.py::test_alias_passes_arguments",
+          "tests/test_group_command_aliases.py::test_aliases_in_nested_group",
+          "tests/test_group_command_aliases.py::test_aliases_work_with_chain",
+          "tests/test_group_command_aliases.py::test_canonical_name_still_works",
+          "tests/test_group_command_aliases.py::test_command_collection_resolves_source_aliases",
+          "tests/test_group_command_aliases.py::test_get_command_resolves_alias",
+          "tests/test_group_command_aliases.py::test_help_shows_aliases",
+          "tests/test_group_command_aliases.py::test_hidden_command_alias_not_shown_but_works",
+          "tests/test_group_command_aliases.py::test_invoked_subcommand_is_canonical_name",
+          "tests/test_group_command_aliases.py::test_invoking_by_registered_nickname_keeps_that_name",
+          "tests/test_group_command_aliases.py::test_list_commands_only_contains_registered_names",
+          "tests/test_group_command_aliases.py::test_name_colliding_with_alias_raises",
+          "tests/test_group_command_aliases.py::test_registered_name_takes_precedence_over_alias",
+          "tests/test_group_command_aliases.py::test_replacing_command_still_checks_alias_collisions",
+          "tests/test_group_command_aliases.py::test_reregistering_same_name_is_allowed",
+          "tests/test_group_command_aliases.py::test_single_string_alias_is_normalized",
+          "tests/test_group_command_aliases.py::test_unknown_command_error_unchanged",
+          "tests/test_group_command_aliases.py::test_usage_of_aliased_subcommand_uses_canonical_name"
+        ]
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 1,
+      "seconds": 9.7,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 22,
+        "passed": 22,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 0,
+      "seconds": 8.4,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  "mutation": {
+    "generated": 12,
+    "valid": 12,
+    "killed": 12,
+    "score": 1.0,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 1081,
+        "operator": "negate-if",
+        "original": "if aliases is None:",
+        "mutated": "        if not (aliases is None):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1083,
+        "operator": "negate-if",
+        "original": "elif isinstance(aliases, str):",
+        "mutated": "        elif not (isinstance(aliases, str)):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1822,
+        "operator": "eq->ne",
+        "original": "if other_name == name:",
+        "mutated": "            if other_name != name:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1823,
+        "operator": "continue->break",
+        "original": "continue",
+        "mutated": "                break",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1827,
+        "operator": "in->not-in",
+        "original": "if name in other_aliases:",
+        "mutated": "            if name not in other_aliases:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1833,
+        "operator": "eq->ne",
+        "original": "if alias == other_name or alias in other_aliases:",
+        "mutated": "                if alias != other_name or alias in other_aliases:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1994,
+        "operator": "negate-if",
+        "original": "if cmd is None:",
+        "mutated": "        if not (cmd is None):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1996,
+        "operator": "in->not-in",
+        "original": "if cmd_name in getattr(candidate, \"aliases\", ()):",
+        "mutated": "                if cmd_name not in getattr(candidate, \"aliases\", ()):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1997,
+        "operator": "return->none",
+        "original": "return candidate",
+        "mutated": "                    return None",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1999,
+        "operator": "return->none",
+        "original": "return cmd",
+        "mutated": "        return None",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2038,
+        "operator": "negate-if",
+        "original": "if aliases:",
+        "mutated": "                if not (aliases):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2154,
+        "operator": "and->or",
+        "original": "if cmd is not None and cmd.name and cmd_name in cmd.aliases:",
+        "mutated": "        if cmd is not None or cmd.name and cmd_name in cmd.aliases:",
+        "status": "killed"
+      }
+    ]
+  },
+  "ok": true
+}

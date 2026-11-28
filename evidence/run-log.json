@@ -1,0 +1,157 @@
+{
+  "target": "click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_ref": "8.5.1",
+  "source": "seed",
+  "accepted": [
+    "command-usage-examples",
+    "envvar-file-secrets",
+    "group-command-aliases",
+    "int-range-step",
+    "option-conflicts-with"
+  ],
+  "variation_ok": true,
+  "variation": {
+    "ok": true,
+    "touched": {
+      "command-usage-examples": [
+        "src/click/core.py:Command",
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Command.format_help",
+        "src/click/core.py:Command.to_info_dict"
+      ],
+      "envvar-file-secrets": [
+        "src/click/core.py:Option.__init__",
+        "src/click/core.py:Option.get_help_extra",
+        "src/click/core.py:Option.resolve_envvar_value",
+        "src/click/core.py:Option.value_from_envvar"
+      ],
+      "group-command-aliases": [
+        "src/click/core.py:Command.__init__",
+        "src/click/core.py:Command.to_info_dict",
+        "src/click/core.py:Group.add_command",
+        "src/click/core.py:Group.format_commands",
+        "src/click/core.py:Group.get_command",
+        "src/click/core.py:Group.resolve_command"
+      ],
+      "int-range-step": [
+        "src/click/types.py:IntRange._clamp"
+      ],
+      "option-conflicts-with": [
+        "src/click/core.py:Command.invoke",
+        "src/click/core.py:Command.parse_args",
+        "src/click/core.py:Option.__init__"
+      ]
+    },
+    "pairs": [
+      {
+        "a": "command-usage-examples",
+        "b": "envvar-file-secrets",
+        "symbols": 0.0,
+        "text": 0.148
+      },
+      {
+        "a": "command-usage-examples",
+        "b": "group-command-aliases",
+        "symbols": 0.25,
+        "text": 0.201
+      },
+      {
+        "a": "command-usage-examples",
+        "b": "int-range-step",
+        "symbols": 0.0,
+        "text": 0.106
+      },
+      {
+        "a": "command-usage-examples",
+        "b": "option-conflicts-with",
+        "symbols": 0.0,
+        "text": 0.171
+      },
+      {
+        "a": "envvar-file-secrets",
+        "b": "group-command-aliases",
+        "symbols": 0.0,
+        "text": 0.167
+      },
+      {
+        "a": "envvar-file-secrets",
+        "b": "int-range-step",
+        "symbols": 0.0,
+        "text": 0.136
+      },
+      {
+        "a": "envvar-file-secrets",
+        "b": "option-conflicts-with",
+        "symbols": 0.167,
+        "text": 0.207
+      },
+      {
+        "a": "group-command-aliases",
+        "b": "int-range-step",
+        "symbols": 0.0,
+        "text": 0.124
+      },
+      {
+        "a": "group-command-aliases",
+        "b": "option-conflicts-with",
+        "symbols": 0.0,
+        "text": 0.186
+      },
+      {
+        "a": "int-range-step",
+        "b": "option-conflicts-with",
+        "symbols": 0.0,
+        "text": 0.133
+      }
+    ],
+    "problems": []
+  },
+  "events": [
+    {
+      "spec": "command-usage-examples",
+      "surface": "help-rendering",
+      "stage": "accepted",
+      "ok": true,
+      "detail": "",
+      "attempt": 0,
+      "t": 45.7
+    },
+    {
+      "spec": "envvar-file-secrets",
+      "surface": "value-sources",
+      "stage": "accepted",
+      "ok": true,
+      "detail": "",
+      "attempt": 0,
+      "t": 90.3
+    },
+    {
+      "spec": "group-command-aliases",
+      "surface": "command-dispatch",
+      "stage": "accepted",
+      "ok": true,
+      "detail": "",
+      "attempt": 0,
+      "t": 138.4
+    },
+    {
+      "spec": "int-range-step",
+      "surface": "type-conversion",
+      "stage": "accepted",
+      "ok": true,
+      "detail": "",
+      "attempt": 0,
+      "t": 183.8
+    },
+    {
+      "spec": "option-conflicts-with",
+      "surface": "param-constraints",
+      "stage": "accepted",
+      "ok": true,
+      "detail": "",
+      "attempt": 0,
+      "t": 224.3
+    }
+  ]
+}

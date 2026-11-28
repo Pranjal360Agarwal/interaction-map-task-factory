@@ -1,0 +1,185 @@
+{
+  "task": "envvar-file-secrets",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "mode": "local",
+  "matrix": {
+    "nop": {
+      "reward": 0.0,
+      "fail_to_pass": {
+        "total": 16,
+        "passed": 0,
+        "failed": [
+          "tests/test_envvar_file_secrets.py::test_auto_envvar_file_respects_allow_from_autoenv",
+          "tests/test_envvar_file_secrets.py::test_auto_envvar_prefix_supports_file",
+          "tests/test_envvar_file_secrets.py::test_candidates_checked_in_order",
+          "tests/test_envvar_file_secrets.py::test_command_line_wins_over_file",
+          "tests/test_envvar_file_secrets.py::test_crlf_stripped",
+          "tests/test_envvar_file_secrets.py::test_direct_envvar_wins_over_file",
+          "tests/test_envvar_file_secrets.py::test_disabled_by_default",
+          "tests/test_envvar_file_secrets.py::test_empty_file_treated_as_unset",
+          "tests/test_envvar_file_secrets.py::test_flag_from_file",
+          "tests/test_envvar_file_secrets.py::test_help_lists_file_variables",
+          "tests/test_envvar_file_secrets.py::test_missing_file_is_usage_error",
+          "tests/test_envvar_file_secrets.py::test_missing_file_reason_is_strerror",
+          "tests/test_envvar_file_secrets.py::test_multiple_values_split_from_file",
+          "tests/test_envvar_file_secrets.py::test_only_one_trailing_newline_stripped",
+          "tests/test_envvar_file_secrets.py::test_reads_value_from_file",
+          "tests/test_envvar_file_secrets.py::test_value_goes_through_type_conversion"
+        ]
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 1,
+      "seconds": 7.4,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 16,
+        "passed": 16,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 0,
+      "seconds": 8.4,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  "mutation": {
+    "generated": 15,
+    "valid": 15,
+    "killed": 14,
+    "score": 0.933,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 3002,
+        "operator": "false->true",
+        "original": "envvar_file: bool = False,",
+        "mutated": "        envvar_file: bool = True,",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3446,
+        "operator": "negate-if",
+        "original": "if self.envvar_file:",
+        "mutated": "                if not (self.envvar_file):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3576,
+        "operator": "negate-if",
+        "original": "if self.envvar_file:",
+        "mutated": "        if not (self.envvar_file):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3577,
+        "operator": "return->none",
+        "original": "return self._resolve_envvar_or_file(ctx)",
+        "mutated": "            return None",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3598,
+        "operator": "drop-not",
+        "original": "if not self.envvar:",
+        "mutated": "        if self.envvar:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3605,
+        "operator": "and->or",
+        "original": "if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:",
+        "mutated": "        if self.allow_from_autoenv or ctx.auto_envvar_prefix is not None and self.name:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3611,
+        "operator": "negate-if",
+        "original": "if rv:",
+        "mutated": "            if not (rv):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3612,
+        "operator": "return->none",
+        "original": "return rv",
+        "mutated": "                return None",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3617,
+        "operator": "drop-not",
+        "original": "if not path:",
+        "mutated": "            if path:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3618,
+        "operator": "continue->break",
+        "original": "continue",
+        "mutated": "                break",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3633,
+        "operator": "negate-if",
+        "original": "if content.endswith(\"\\r\\n\"):",
+        "mutated": "            if not (content.endswith(\"\\r\\n\")):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3634,
+        "operator": "slice-shift",
+        "original": "content = content[:-2]",
+        "mutated": "                content = content[:-12]",
+        "status": "survived"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3635,
+        "operator": "negate-if",
+        "original": "elif content.endswith(\"\\n\"):",
+        "mutated": "            elif not (content.endswith(\"\\n\")):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3636,
+        "operator": "slice-shift",
+        "original": "content = content[:-1]",
+        "mutated": "                content = content[:-11]",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3638,
+        "operator": "negate-if",
+        "original": "if content:",
+        "mutated": "            if not (content):",
+        "status": "killed"
+      }
+    ]
+  },
+  "ok": true
+}

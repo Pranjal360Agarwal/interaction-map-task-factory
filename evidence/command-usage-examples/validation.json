@@ -1,0 +1,121 @@
+{
+  "task": "command-usage-examples",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "mode": "local",
+  "matrix": {
+    "nop": {
+      "reward": 0.0,
+      "fail_to_pass": {
+        "total": 16,
+        "passed": 0,
+        "failed": [
+          "tests/test_command_usage_examples.py::test_empty_list_renders_nothing",
+          "tests/test_command_usage_examples.py::test_examples_after_options_before_epilog",
+          "tests/test_command_usage_examples.py::test_examples_attribute_normalized",
+          "tests/test_command_usage_examples.py::test_examples_not_shown_in_short_help_or_usage_errors",
+          "tests/test_command_usage_examples.py::test_examples_section_rendered",
+          "tests/test_command_usage_examples.py::test_group_examples_after_commands",
+          "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad0]",
+          "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad1]",
+          "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad2]",
+          "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad3]",
+          "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad4]",
+          "tests/test_command_usage_examples.py::test_literal_braces_preserved",
+          "tests/test_command_usage_examples.py::test_long_command_not_wrapped",
+          "tests/test_command_usage_examples.py::test_long_description_wrapped_and_indented",
+          "tests/test_command_usage_examples.py::test_no_section_without_examples",
+          "tests/test_command_usage_examples.py::test_prog_uses_full_command_path"
+        ]
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 1,
+      "seconds": 8.8,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 16,
+        "passed": 16,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 0,
+      "seconds": 8.5,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  "mutation": {
+    "generated": 7,
+    "valid": 7,
+    "killed": 7,
+    "score": 1.0,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 1083,
+        "operator": "or->and",
+        "original": "for example in examples or ():",
+        "mutated": "        for example in examples and ():",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1084,
+        "operator": "negate-if",
+        "original": "if isinstance(example, str):",
+        "mutated": "            if not (isinstance(example, str)):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1088,
+        "operator": "eq->ne",
+        "original": "and len(example) == 2",
+        "mutated": "                and len(example) != 2",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1089,
+        "operator": "and->or",
+        "original": "and all(isinstance(part, str) for part in example)",
+        "mutated": "                or all(isinstance(part, str) for part in example)",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1091,
+        "operator": "off-by-one",
+        "original": "normalized.append((example[0], example[1]))",
+        "mutated": "                normalized.append((example[0], example[2]))",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1307,
+        "operator": "drop-not",
+        "original": "if not self.examples:",
+        "mutated": "        if self.examples:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1315,
+        "operator": "negate-if",
+        "original": "if description:",
+        "mutated": "                if not (description):",
+        "status": "killed"
+      }
+    ]
+  },
+  "ok": true
+}

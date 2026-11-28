@@ -1,0 +1,294 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+....FFFFFFFFFFFFFFFFFFFFFFFF............................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+............................................................ssssssssssss [ 63%]
+sssssssss..................ss........................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...............................s........................................ [ 75%]
+..s..................................................................... [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+_______________________ test_aligned_values_accepted[0] ________________________
+
+value = '0'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_aligned_values_accepted(value):
+>       t = click.IntRange(0, 100, step=5)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:8: TypeError
+_______________________ test_aligned_values_accepted[5] ________________________
+
+value = '5'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_aligned_values_accepted(value):
+>       t = click.IntRange(0, 100, step=5)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:8: TypeError
+_______________________ test_aligned_values_accepted[50] _______________________
+
+value = '50'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_aligned_values_accepted(value):
+>       t = click.IntRange(0, 100, step=5)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:8: TypeError
+______________________ test_aligned_values_accepted[100] _______________________
+
+value = '100'
+
+    @pytest.mark.parametrize("value", ["0", "5", "50", "100"])
+    def test_aligned_values_accepted(value):
+>       t = click.IntRange(0, 100, step=5)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:8: TypeError
+________________________ test_misaligned_value_rejected ________________________
+
+runner = <click.testing.CliRunner object at 0x109aa6580>
+
+    def test_misaligned_value_rejected(runner):
+        @click.command()
+>       @click.option("--port", type=click.IntRange(8000, 8100, step=10))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:14: TypeError
+______________________________ test_anchor_is_min ______________________________
+
+    def test_anchor_is_min():
+>       t = click.IntRange(3, 30, step=4)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:28: TypeError
+___________________ test_anchor_defaults_to_zero_without_min ___________________
+
+    def test_anchor_defaults_to_zero_without_min():
+>       t = click.IntRange(max=50, step=25)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:35: TypeError
+___________________________ test_step_without_bounds ___________________________
+
+    def test_step_without_bounds():
+>       t = click.IntRange(step=3)
+            ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:42: TypeError
+__________________ test_out_of_range_message_takes_precedence __________________
+
+    def test_out_of_range_message_takes_precedence():
+>       t = click.IntRange(0, 10, step=5)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:50: TypeError
+____________________ test_clamp_snaps_to_last_aligned_value ____________________
+
+    def test_clamp_snaps_to_last_aligned_value():
+>       t = click.IntRange(0, 100, step=7, clamp=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:56: TypeError
+_________________________ test_clamp_with_open_bounds __________________________
+
+    def test_clamp_with_open_bounds():
+>       t = click.IntRange(0, 20, min_open=True, max_open=True, step=5, clamp=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:62: TypeError
+______________ test_clamp_does_not_fix_misaligned_in_range_values ______________
+
+    def test_clamp_does_not_fix_misaligned_in_range_values():
+>       t = click.IntRange(0, 100, step=7, clamp=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:68: TypeError
+_________________________ test_invalid_step_raises[0] __________________________
+
+step = 0
+
+    @pytest.mark.parametrize("step", [0, -2, 1.5, True, "3"])
+    def test_invalid_step_raises(step):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=step)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:76: TypeError
+_________________________ test_invalid_step_raises[-2] _________________________
+
+step = -2
+
+    @pytest.mark.parametrize("step", [0, -2, 1.5, True, "3"])
+    def test_invalid_step_raises(step):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=step)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:76: TypeError
+________________________ test_invalid_step_raises[1.5] _________________________
+
+step = 1.5
+
+    @pytest.mark.parametrize("step", [0, -2, 1.5, True, "3"])
+    def test_invalid_step_raises(step):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=step)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:76: TypeError
+________________________ test_invalid_step_raises[True] ________________________
+
+step = True
+
+    @pytest.mark.parametrize("step", [0, -2, 1.5, True, "3"])
+    def test_invalid_step_raises(step):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=step)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:76: TypeError
+_________________________ test_invalid_step_raises[3] __________________________
+
+step = '3'
+
+    @pytest.mark.parametrize("step", [0, -2, 1.5, True, "3"])
+    def test_invalid_step_raises(step):
+        with pytest.raises(ValueError, match="'step' must be a positive integer."):
+>           click.IntRange(0, 10, step=step)
+E           TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:76: TypeError
+__________________ test_step_one_accepts_everything_in_range ___________________
+
+    def test_step_one_accepts_everything_in_range():
+>       t = click.IntRange(0, 3, step=1)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:80: TypeError
+____________________________ test_describe_and_repr ____________________________
+
+    def test_describe_and_repr():
+>       t = click.IntRange(0, 100, step=5)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:85: TypeError
+_____________________ test_describe_without_step_unchanged _____________________
+
+    def test_describe_without_step_unchanged():
+        assert click.IntRange(0, 100)._describe_range() == "0<=x<=100"
+>       assert click.IntRange(0, 100).step is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'IntRange' object has no attribute 'step'
+
+tests/test_int_range_step.py:95: AttributeError
+_____________________________ test_help_shows_step _____________________________
+
+runner = <click.testing.CliRunner object at 0x109a894e0>
+
+    def test_help_shows_step(runner):
+        @click.command()
+>       @click.option("--size", type=click.IntRange(0, 64, step=8), show_default=True, default=16)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:100: TypeError
+__________________ test_info_dict_includes_step_only_when_set __________________
+
+    def test_info_dict_includes_step_only_when_set():
+>       assert click.IntRange(0, 10, step=2).to_info_dict()["step"] == 2
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:109: TypeError
+______________________ test_multiple_values_each_checked _______________________
+
+runner = <click.testing.CliRunner object at 0x109a88c90>
+
+    def test_multiple_values_each_checked(runner):
+        @click.command()
+>       @click.option("--n", type=click.IntRange(0, step=2), multiple=True)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:115: TypeError
+__________________________ test_envvar_value_checked ___________________________
+
+runner = <click.testing.CliRunner object at 0x109a8a9e0>
+
+    def test_envvar_value_checked(runner):
+        @click.command()
+>       @click.option("--workers", type=click.IntRange(1, 9, step=2), envvar="WORKERS")
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'step'
+
+tests/test_int_range_step.py:127: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_int_range_step.py::test_aligned_values_accepted[0] - TypeEr...
+FAILED tests/test_int_range_step.py::test_aligned_values_accepted[5] - TypeEr...
+FAILED tests/test_int_range_step.py::test_aligned_values_accepted[50] - TypeE...
+FAILED tests/test_int_range_step.py::test_aligned_values_accepted[100] - Type...
+FAILED tests/test_int_range_step.py::test_misaligned_value_rejected - TypeErr...
+FAILED tests/test_int_range_step.py::test_anchor_is_min - TypeError: _NumberR...
+FAILED tests/test_int_range_step.py::test_anchor_defaults_to_zero_without_min
+FAILED tests/test_int_range_step.py::test_step_without_bounds - TypeError: _N...
+FAILED tests/test_int_range_step.py::test_out_of_range_message_takes_precedence
+FAILED tests/test_int_range_step.py::test_clamp_snaps_to_last_aligned_value
+FAILED tests/test_int_range_step.py::test_clamp_with_open_bounds - TypeError:...
+FAILED tests/test_int_range_step.py::test_clamp_does_not_fix_misaligned_in_range_values
+FAILED tests/test_int_range_step.py::test_invalid_step_raises[0] - TypeError:...
+FAILED tests/test_int_range_step.py::test_invalid_step_raises[-2] - TypeError...
+FAILED tests/test_int_range_step.py::test_invalid_step_raises[1.5] - TypeErro...
+FAILED tests/test_int_range_step.py::test_invalid_step_raises[True] - TypeErr...
+FAILED tests/test_int_range_step.py::test_invalid_step_raises[3] - TypeError:...
+FAILED tests/test_int_range_step.py::test_step_one_accepts_everything_in_range
+FAILED tests/test_int_range_step.py::test_describe_and_repr - TypeError: _Num...
+FAILED tests/test_int_range_step.py::test_describe_without_step_unchanged - A...
+FAILED tests/test_int_range_step.py::test_help_shows_step - TypeError: _Numbe...
+FAILED tests/test_int_range_step.py::test_info_dict_includes_step_only_when_set
+FAILED tests/test_int_range_step.py::test_multiple_values_each_checked - Type...
+FAILED tests/test_int_range_step.py::test_envvar_value_checked - TypeError: _...
+24 failed, 2433 passed, 25 skipped, 31000 deselected, 1 xfailed in 7.28s

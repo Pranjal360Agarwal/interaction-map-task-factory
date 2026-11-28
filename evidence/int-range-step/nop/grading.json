@@ -1,0 +1,38 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 24,
+    "passed": 0,
+    "failed": [
+      "tests/test_int_range_step.py::test_aligned_values_accepted[0]",
+      "tests/test_int_range_step.py::test_aligned_values_accepted[100]",
+      "tests/test_int_range_step.py::test_aligned_values_accepted[50]",
+      "tests/test_int_range_step.py::test_aligned_values_accepted[5]",
+      "tests/test_int_range_step.py::test_anchor_defaults_to_zero_without_min",
+      "tests/test_int_range_step.py::test_anchor_is_min",
+      "tests/test_int_range_step.py::test_clamp_does_not_fix_misaligned_in_range_values",
+      "tests/test_int_range_step.py::test_clamp_snaps_to_last_aligned_value",
+      "tests/test_int_range_step.py::test_clamp_with_open_bounds",
+      "tests/test_int_range_step.py::test_describe_and_repr",
+      "tests/test_int_range_step.py::test_describe_without_step_unchanged",
+      "tests/test_int_range_step.py::test_envvar_value_checked",
+      "tests/test_int_range_step.py::test_help_shows_step",
+      "tests/test_int_range_step.py::test_info_dict_includes_step_only_when_set",
+      "tests/test_int_range_step.py::test_invalid_step_raises[-2]",
+      "tests/test_int_range_step.py::test_invalid_step_raises[0]",
+      "tests/test_int_range_step.py::test_invalid_step_raises[1.5]",
+      "tests/test_int_range_step.py::test_invalid_step_raises[3]",
+      "tests/test_int_range_step.py::test_invalid_step_raises[True]",
+      "tests/test_int_range_step.py::test_misaligned_value_rejected",
+      "tests/test_int_range_step.py::test_multiple_values_each_checked",
+      "tests/test_int_range_step.py::test_out_of_range_message_takes_precedence",
+      "tests/test_int_range_step.py::test_step_one_accepts_everything_in_range",
+      "tests/test_int_range_step.py::test_step_without_bounds"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2433,
+    "failed": []
+  },
+  "pytest_exit": 1
+}

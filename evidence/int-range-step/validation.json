@@ -1,0 +1,193 @@
+{
+  "task": "int-range-step",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "mode": "local",
+  "matrix": {
+    "nop": {
+      "reward": 0.0,
+      "fail_to_pass": {
+        "total": 24,
+        "passed": 0,
+        "failed": [
+          "tests/test_int_range_step.py::test_aligned_values_accepted[0]",
+          "tests/test_int_range_step.py::test_aligned_values_accepted[100]",
+          "tests/test_int_range_step.py::test_aligned_values_accepted[50]",
+          "tests/test_int_range_step.py::test_aligned_values_accepted[5]",
+          "tests/test_int_range_step.py::test_anchor_defaults_to_zero_without_min",
+          "tests/test_int_range_step.py::test_anchor_is_min",
+          "tests/test_int_range_step.py::test_clamp_does_not_fix_misaligned_in_range_values",
+          "tests/test_int_range_step.py::test_clamp_snaps_to_last_aligned_value",
+          "tests/test_int_range_step.py::test_clamp_with_open_bounds",
+          "tests/test_int_range_step.py::test_describe_and_repr",
+          "tests/test_int_range_step.py::test_describe_without_step_unchanged",
+          "tests/test_int_range_step.py::test_envvar_value_checked",
+          "tests/test_int_range_step.py::test_help_shows_step",
+          "tests/test_int_range_step.py::test_info_dict_includes_step_only_when_set",
+          "tests/test_int_range_step.py::test_invalid_step_raises[-2]",
+          "tests/test_int_range_step.py::test_invalid_step_raises[0]",
+          "tests/test_int_range_step.py::test_invalid_step_raises[1.5]",
+          "tests/test_int_range_step.py::test_invalid_step_raises[3]",
+          "tests/test_int_range_step.py::test_invalid_step_raises[True]",
+          "tests/test_int_range_step.py::test_misaligned_value_rejected",
+          "tests/test_int_range_step.py::test_multiple_values_each_checked",
+          "tests/test_int_range_step.py::test_out_of_range_message_takes_precedence",
+          "tests/test_int_range_step.py::test_step_one_accepts_everything_in_range",
+          "tests/test_int_range_step.py::test_step_without_bounds"
+        ]
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 1,
+      "seconds": 8.4,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 24,
+        "passed": 24,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 0,
+      "seconds": 8.2,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  "mutation": {
+    "generated": 15,
+    "valid": 15,
+    "killed": 15,
+    "score": 1.0,
+    "mutants": [
+      {
+        "file": "src/click/types.py",
+        "line": 765,
+        "operator": "false->true",
+        "original": "min_open: bool = False,",
+        "mutated": "        min_open: bool = True,",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 766,
+        "operator": "false->true",
+        "original": "max_open: bool = False,",
+        "mutated": "        max_open: bool = True,",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 774,
+        "operator": "and->or",
+        "original": "if step is not None and (",
+        "mutated": "        if step is not None or (",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 775,
+        "operator": "lt->le",
+        "original": "isinstance(step, bool) or not isinstance(step, int) or step < 1",
+        "mutated": "            isinstance(step, bool) or not isinstance(step, int) or step <= 1",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 786,
+        "operator": "eq->ne",
+        "original": "return self.step is None or (value - self._step_anchor) % self.step == 0",
+        "mutated": "        return self.step is None or (value - self._step_anchor) % self.step != 0",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 791,
+        "operator": "drop-not",
+        "original": "if self.step is not None:",
+        "mutated": "        if self.step is None:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 804,
+        "operator": "drop-not",
+        "original": "if not self._is_aligned(rv):",
+        "mutated": "        if self._is_aligned(rv):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 806,
+        "operator": "drop-not",
+        "original": "_(\"{value} is not aligned to step {step} starting at {anchor}.\").format(",
+        "mutated": "                _(\"{value} is aligned to step {step} starting at {anchor}.\").format(",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 816,
+        "operator": "negate-if",
+        "original": "if open:",
+        "mutated": "        if not (open):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 819,
+        "operator": "drop-not",
+        "original": "if self.step is not None:",
+        "mutated": "        if self.step is None:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 822,
+        "operator": "negate-if",
+        "original": "if offset:",
+        "mutated": "            if not (offset):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 823,
+        "operator": "eq->ne",
+        "original": "bound += self.step - offset if dir == 1 else -offset",
+        "mutated": "                bound += self.step - offset if dir != 1 else -offset",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 828,
+        "operator": "negate-if",
+        "original": "if self.step is None:",
+        "mutated": "        if not (self.step is None):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 829,
+        "operator": "return->none",
+        "original": "return super()._describe_range()",
+        "mutated": "            return None",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/types.py",
+        "line": 832,
+        "operator": "return->none",
+        "original": "return f\"step={self.step}\"",
+        "mutated": "            return None",
+        "status": "killed"
+      }
+    ]
+  },
+  "ok": true
+}

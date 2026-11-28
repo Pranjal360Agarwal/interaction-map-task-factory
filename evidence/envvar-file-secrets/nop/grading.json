@@ -1,0 +1,30 @@
+{
+  "reward": 0.0,
+  "fail_to_pass": {
+    "total": 16,
+    "passed": 0,
+    "failed": [
+      "tests/test_envvar_file_secrets.py::test_auto_envvar_file_respects_allow_from_autoenv",
+      "tests/test_envvar_file_secrets.py::test_auto_envvar_prefix_supports_file",
+      "tests/test_envvar_file_secrets.py::test_candidates_checked_in_order",
+      "tests/test_envvar_file_secrets.py::test_command_line_wins_over_file",
+      "tests/test_envvar_file_secrets.py::test_crlf_stripped",
+      "tests/test_envvar_file_secrets.py::test_direct_envvar_wins_over_file",
+      "tests/test_envvar_file_secrets.py::test_disabled_by_default",
+      "tests/test_envvar_file_secrets.py::test_empty_file_treated_as_unset",
+      "tests/test_envvar_file_secrets.py::test_flag_from_file",
+      "tests/test_envvar_file_secrets.py::test_help_lists_file_variables",
+      "tests/test_envvar_file_secrets.py::test_missing_file_is_usage_error",
+      "tests/test_envvar_file_secrets.py::test_missing_file_reason_is_strerror",
+      "tests/test_envvar_file_secrets.py::test_multiple_values_split_from_file",
+      "tests/test_envvar_file_secrets.py::test_only_one_trailing_newline_stripped",
+      "tests/test_envvar_file_secrets.py::test_reads_value_from_file",
+      "tests/test_envvar_file_secrets.py::test_value_goes_through_type_conversion"
+    ]
+  },
+  "pass_to_pass": {
+    "total": 2433,
+    "failed": []
+  },
+  "pytest_exit": 1
+}

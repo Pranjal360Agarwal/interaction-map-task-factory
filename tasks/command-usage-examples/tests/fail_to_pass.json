@@ -1,0 +1,18 @@
+[
+  "tests/test_command_usage_examples.py::test_empty_list_renders_nothing",
+  "tests/test_command_usage_examples.py::test_examples_after_options_before_epilog",
+  "tests/test_command_usage_examples.py::test_examples_attribute_normalized",
+  "tests/test_command_usage_examples.py::test_examples_not_shown_in_short_help_or_usage_errors",
+  "tests/test_command_usage_examples.py::test_examples_section_rendered",
+  "tests/test_command_usage_examples.py::test_group_examples_after_commands",
+  "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad0]",
+  "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad1]",
+  "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad2]",
+  "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad3]",
+  "tests/test_command_usage_examples.py::test_invalid_examples_raise[bad4]",
+  "tests/test_command_usage_examples.py::test_literal_braces_preserved",
+  "tests/test_command_usage_examples.py::test_long_command_not_wrapped",
+  "tests/test_command_usage_examples.py::test_long_description_wrapped_and_indented",
+  "tests/test_command_usage_examples.py::test_no_section_without_examples",
+  "tests/test_command_usage_examples.py::test_prog_uses_full_command_path"
+]

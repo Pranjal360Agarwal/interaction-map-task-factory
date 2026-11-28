@@ -1,0 +1,129 @@
+{
+  "task": "option-conflicts-with",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "mode": "local",
+  "matrix": {
+    "nop": {
+      "reward": 0.0,
+      "fail_to_pass": {
+        "total": 16,
+        "passed": 0,
+        "failed": [
+          "tests/test_option_conflicts_with.py::test_both_options_conflict",
+          "tests/test_option_conflicts_with.py::test_callback_not_invoked_on_conflict",
+          "tests/test_option_conflicts_with.py::test_conflict_declared_on_later_option_is_found",
+          "tests/test_option_conflicts_with.py::test_conflict_in_subcommand",
+          "tests/test_option_conflicts_with.py::test_conflict_is_symmetric_regardless_of_order",
+          "tests/test_option_conflicts_with.py::test_conflicts_with_accepts_a_single_string",
+          "tests/test_option_conflicts_with.py::test_conflicts_with_argument",
+          "tests/test_option_conflicts_with.py::test_default_attribute_is_empty_tuple",
+          "tests/test_option_conflicts_with.py::test_default_map_never_conflicts",
+          "tests/test_option_conflicts_with.py::test_defaults_never_conflict",
+          "tests/test_option_conflicts_with.py::test_environment_value_counts_as_given",
+          "tests/test_option_conflicts_with.py::test_error_hint_lists_all_option_strings",
+          "tests/test_option_conflicts_with.py::test_negative_flag_counts_as_given",
+          "tests/test_option_conflicts_with.py::test_single_option_is_accepted",
+          "tests/test_option_conflicts_with.py::test_unknown_name_does_not_hide_later_conflict",
+          "tests/test_option_conflicts_with.py::test_unknown_names_are_ignored"
+        ]
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 1,
+      "seconds": 9.1,
+      "expected": 0.0,
+      "ok": true
+    },
+    "oracle": {
+      "reward": 1.0,
+      "fail_to_pass": {
+        "total": 16,
+        "passed": 16,
+        "failed": []
+      },
+      "pass_to_pass": {
+        "total": 2433,
+        "failed": []
+      },
+      "pytest_exit": 0,
+      "seconds": 8.3,
+      "expected": 1.0,
+      "ok": true
+    }
+  },
+  "mutation": {
+    "generated": 8,
+    "valid": 8,
+    "killed": 8,
+    "score": 1.0,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "line": 1377,
+        "operator": "drop-not",
+        "original": "if not ctx.resilient_parsing:",
+        "mutated": "        if ctx.resilient_parsing:",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1412,
+        "operator": "in->not-in",
+        "original": "return ctx.get_parameter_source(param.name) in explicit  # type: ignore[arg-type]",
+        "mutated": "            return ctx.get_parameter_source(param.name) not in explicit  # type: ignore[arg-type]",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1417,
+        "operator": "or->and",
+        "original": "if not names or not given(param):",
+        "mutated": "            if not names and not given(param):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1418,
+        "operator": "continue->break",
+        "original": "continue",
+        "mutated": "                break",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1423,
+        "operator": "or->and",
+        "original": "if other is None or other is param or not given(other):",
+        "mutated": "                if other is None and other is param or not given(other):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1424,
+        "operator": "continue->break",
+        "original": "continue",
+        "mutated": "                    break",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3092,
+        "operator": "negate-if",
+        "original": "if conflicts_with is None:",
+        "mutated": "        if not (conflicts_with is None):",
+        "status": "killed"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 3094,
+        "operator": "negate-if",
+        "original": "elif isinstance(conflicts_with, str):",
+        "mutated": "        elif not (isinstance(conflicts_with, str)):",
+        "status": "killed"
+      }
+    ]
+  },
+  "ok": true
+}
