@@ -71,15 +71,19 @@ class Workspace:
 
     @classmethod
     def create(cls, clone: Path, commit: str, work_dir: Path, deps: tuple[str, ...]) -> "Workspace":
+        work_dir = work_dir.resolve()
         root = work_dir / f"ws-{commit[:12]}"
         venv_dir = work_dir / f"venv-{commit[:12]}"
         if not root.exists():
             git(clone, "worktree", "prune")
             git(clone, "worktree", "add", "--detach", "--force", str(root), commit)
         python = venv_dir / ("Scripts" if os.name == "nt" else "bin") / "python"
-        if not python.exists():
-            venv.EnvBuilder(with_pip=True).create(venv_dir)
-            run([str(python), "-m", "pip", "install", "-q", "-e", str(root), *deps])
+        marker = venv_dir / ".tf-installed"
+        if not marker.exists():
+            venv.EnvBuilder(with_pip=True, clear=True).create(venv_dir)
+            run([str(python), "-m", "pip", "install", "-q", "--disable-pip-version-check",
+                 "-e", str(root), *deps])
+            marker.write_text(" ".join(deps))
         ws = cls(root=root, python=python)
         ws.reset()
         return ws

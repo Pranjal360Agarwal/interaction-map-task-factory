@@ -1,0 +1,20 @@
+FROM {docker_base}
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Check out exactly the recorded base commit, then drop the remote so the
+# environment cannot pull newer upstream history.
+RUN git init -q . \
+ && git remote add origin {repo_url} \
+ && git fetch -q --depth 1 origin {base_commit} \
+ && git checkout -q --detach FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "{base_commit}" \
+ && git remote remove origin \
+ && git config --global user.email "task@localhost" \
+ && git config --global user.name "task"
+
+RUN {install_cmd} {test_deps}
