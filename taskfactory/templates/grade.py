@@ -29,6 +29,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path("/logs/verifier"))
     ap.add_argument("--timeout", type=int, default=900)
     args = ap.parse_args()
+    args.repo, args.tests_dir, args.out = (p.resolve() for p in (args.repo, args.tests_dir, args.out))
 
     meta = json.loads((args.tests_dir / "meta.json").read_text())
     f2p = json.loads((args.tests_dir / "fail_to_pass.json").read_text())
