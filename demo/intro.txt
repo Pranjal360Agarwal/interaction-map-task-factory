@@ -1,0 +1,19 @@
+
+   INTERACTION-MAP TASK FACTORY                         Innodata AI Hackathon  -  Track 1: Coding Task Factory
+   ===============================================================================================================
+
+   repo @ commit  ->  interaction map  ->  propose (Claude | seed)  ->  gates  ->  Harbor 0.25 task packages
+
+   target    pallets/click @ 8.5.1   cf19179e8e2fd54c601378cec9e0d21bb12b6fb1   (2433 tests pass)
+   gates     shape | novelty (base + upstream HEAD) | derive f2p/p2p | nop = 0.0 | oracle = 1.0 | mutation | variation
+
+   task                      surface             feature                                     f2p   nop  oracle  mutants
+   ------------------------  ------------------  ------------------------------------------  ---  ----  ------  -------
+   option-conflicts-with     param-constraints   Option(conflicts_with=...)  exclusive opts   16   0.0     1.0  8/8
+   group-command-aliases     command-dispatch    Command(aliases=...)  sub-command aliases    22   0.0     1.0  12/12
+   int-range-step            type-conversion     IntRange(step=...)  clamp-aware steps        24   0.0     1.0  15/15
+   command-usage-examples    help-rendering      Command(examples=...)  Examples section      16   0.0     1.0  7/7
+   envvar-file-secrets       value-sources       Option(envvar_file=True)  NAME_FILE secrets  16   0.0     1.0  14/15
+
+   every task keeps all 2433 existing click tests as pass_to_pass
+

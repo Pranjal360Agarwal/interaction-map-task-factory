@@ -6,3 +6,4 @@ __pycache__/
 harbor-out/
 .pytest_cache/
 .DS_Store
+demo/out/
